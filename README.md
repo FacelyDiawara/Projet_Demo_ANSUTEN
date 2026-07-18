@@ -1,59 +1,124 @@
-# ProjetAngularANSUTEN
+# Projet ANSUTEN - Gestion des Thèmes et Projets
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+Ce projet est une application complète (Frontend Angular & API Backend) destinée à gérer les étudiants, les encadreurs et les thèmes/projets de fin d'études, conformément au cahier des charges.
 
-## Development server
+## 📥 1. Installation
 
-To start a local development server, run:
+### Prérequis
+- **Node.js** (v18+) et **npm** pour le frontend.
+- **Angular CLI** (`npm install -g @angular/cli`).
+- **Java 17+** et **Maven** pour le backend (Spring Boot).
+- **MySQL** pour la base de données.
 
+### Étape 1 : Base de données
+Créez une base de données MySQL nommée `ansuten_db` :
+```sql
+CREATE DATABASE ansuten_db;
+```
+
+### Étape 2 : Frontend (Angular)
+Clonez ou téléchargez le projet, puis installez les dépendances :
+```bash
+cd Projet_Angular-ANSUTEN
+npm install
+```
+
+### Étape 3 : Backend (Spring Boot)
+Assurez-vous que votre projet Spring Boot est correctement configuré (fichier `application.properties`) :
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/ansuten_db
+spring.datasource.username=postgres
+spring.datasource.password=votre_mot_de_passe
+spring.jpa.hibernate.ddl-auto=update
+spring.web.cors.allowed-origins=http://localhost:4200
+```
+Installez les dépendances Maven :
+```bash
+mvn clean install
+```
+
+---
+
+## 🚀 2. Lancement
+
+### Lancer le Backend
+Depuis la racine de votre projet Spring Boot, exécutez la commande suivante :
+```bash
+mvn spring-boot:run
+```
+L'API REST sera accessible sur `http://localhost:8080`.
+
+### Lancer le Frontend
+Depuis le répertoire du projet Angular, exécutez le serveur de développement :
 ```bash
 ng serve
 ```
+Ouvrez votre navigateur et naviguez vers `http://localhost:4200/`.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 📂 3. Structure du Projet (Frontend)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+L'architecture Angular respecte les meilleures pratiques (Standalone Components, Signals, Reactive Forms) :
 
-```bash
-ng generate component component-name
+```text
+src/app/
+├── core/         # Interceptors, guards, configuration globale
+├── features/     # Modules fonctionnels (domaines métiers)
+│   ├── auth/         # Connexion, déconnexion
+│   ├── dashboard/    # Tableau de bord et statistiques
+│   ├── etudiants/    # CRUD Étudiants (liste, formulaire)
+│   ├── encadreurs/   # CRUD Encadreurs (liste, formulaire)
+│   └── themes/       # CRUD Thèmes (liste, formulaire)
+├── layout/       # Éléments de structure (Sidebar, Navbar)
+├── models/       # Interfaces TypeScript (Etudiant, Encadreur, Theme)
+└── services/     # Services d'appel API HttpClient
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 🔌 4. Endpoints API REST
 
-## Building
+L'application consomme l'API REST suivante. Une **Collection Postman** est fournie dans le dossier `docs/ANSUTEN_Postman_Collection.json` pour faciliter vos tests. Importez ce fichier directement dans Postman.
 
-To build the project run:
+### Étudiants (`/api/etudiants`)
+- `GET /api/etudiants` : Liste tous les étudiants.
+- `GET /api/etudiants/{id}` : Récupère un étudiant spécifique.
+- `POST /api/etudiants` : Crée un nouvel étudiant.
+- `PUT /api/etudiants/{id}` : Met à jour un étudiant existant.
+- `DELETE /api/etudiants/{id}` : Supprime un étudiant.
 
-```bash
-ng build
-```
+### Encadreurs (`/api/encadreurs`)
+- `GET /api/encadreurs` : Liste tous les encadreurs.
+- `GET /api/encadreurs/{id}` : Récupère un encadreur spécifique.
+- `POST /api/encadreurs` : Ajoute un encadreur.
+- `PUT /api/encadreurs/{id}` : Met à jour un encadreur.
+- `DELETE /api/encadreurs/{id}` : Supprime un encadreur.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Thèmes / Projets (`/api/themes`)
+- `GET /api/themes` : Liste tous les thèmes.
+- `GET /api/themes/{id}` : Récupère les détails d'un thème.
+- `POST /api/themes` : Soumet un nouveau thème (statut EN_ATTENTE).
+- `PUT /api/themes/{id}` : Met à jour ou valide un thème.
+- `DELETE /api/themes/{id}` : Supprime un thème.
 
-## Running unit tests
+### Statistiques (`/api/dashboard` - *Optionnel*)
+- `GET /api/dashboard/stats` : Renvoie les statistiques globales.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+---
 
-```bash
-ng test
-```
+## 📸 5. Captures d'écran
 
-## Running end-to-end tests
+*Remplacez les liens ci-dessous par les chemins réels vers vos captures d'écran une fois générées. Vous pouvez placer vos images dans un dossier `docs/screenshots/`.*
 
-For end-to-end (e2e) testing, run:
+### Tableau de bord
+![Tableau de bord](./docs/screenshots/dashboard.png)
+*Vue d'ensemble dynamique et professionnelle avec statistiques.*
 
-```bash
-ng e2e
-```
+### Liste et Recherche des Étudiants
+![Liste des étudiants](./docs/screenshots/etudiants-list.png)
+*Tableau avec fonction de recherche instantanée (Signals).*
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Formulaire d'Ajout d'un Thème
+![Formulaire Thème](./docs/screenshots/theme-form.png)
+*Formulaire réactif validant la sélection de l'étudiant et de l'encadreur.*

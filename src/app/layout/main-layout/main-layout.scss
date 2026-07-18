@@ -1,0 +1,6 @@
+.main-content {
+  margin-top: 60px; /* navbar height */
+  margin-left: 250px; /* sidebar width */
+  padding: var(--space-6);
+  min-height: calc(100vh - 60px);
+}

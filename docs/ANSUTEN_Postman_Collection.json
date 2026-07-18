@@ -1,0 +1,172 @@
+{
+	"info": {
+		"_postman_id": "4b68e272-9b2f-48d6-94be-45a828e833f2",
+		"name": "ANSUTEN API",
+		"description": "Collection pour tester l'API REST du projet ANSUTEN",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Étudiants",
+			"item": [
+				{
+					"name": "Lister les étudiants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/etudiants",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"etudiants"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ajouter un étudiant",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"matricule\": \"ETU-2026-001\",\n  \"nom\": \"Doe\",\n  \"prenom\": \"John\",\n  \"email\": \"john.doe@example.com\",\n  \"niveau\": \"L3\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/etudiants",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"etudiants"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Encadreurs",
+			"item": [
+				{
+					"name": "Lister les encadreurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/encadreurs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"encadreurs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ajouter un encadreur",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Dr. Martin\",\n  \"email\": \"dr.martin@example.com\",\n  \"specialite\": \"Génie Logiciel\",\n  \"disponibilite\": 3\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/encadreurs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"encadreurs"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Thèmes",
+			"item": [
+				{
+					"name": "Lister les thèmes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/themes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"themes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Créer un thème",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titre\": \"Plateforme de gestion universitaire\",\n  \"description\": \"Création d'un ERP pour la faculté\",\n  \"domaine\": \"Développement Web\",\n  \"statut\": \"EN_ATTENTE\",\n  \"etudiant\": {\n    \"id\": 1\n  },\n  \"encadreur\": {\n    \"id\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/themes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"themes"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

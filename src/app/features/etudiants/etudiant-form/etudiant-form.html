@@ -1,0 +1,64 @@
+<div class="form-container">
+  <div class="page-header">
+    <h1 class="page-title">{{ isEditMode ? 'Modifier' : 'Ajouter' }} un Étudiant</h1>
+    <button class="btn btn-secondary" routerLink="/etudiants">Retour</button>
+  </div>
+
+  <div class="card">
+    @if (errorMessage()) {
+      <div style="background-color: #fef2f2; color: #b91c1c; padding: 12px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #fecaca; font-weight: 500; font-size: 14px;">
+        {{ errorMessage() }}
+      </div>
+    }
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label">Matricule</label>
+        <input type="text" class="form-control" formControlName="matricule">
+        @if (form.get('matricule')?.invalid && form.get('matricule')?.touched) {
+          <div class="form-error">Le matricule est requis.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nom</label>
+        <input type="text" class="form-control" formControlName="nom">
+        @if (form.get('nom')?.invalid && form.get('nom')?.touched) {
+          <div class="form-error">Le nom est requis.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Prénom</label>
+        <input type="text" class="form-control" formControlName="prenom">
+        @if (form.get('prenom')?.invalid && form.get('prenom')?.touched) {
+          <div class="form-error">Le prénom est requis.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" formControlName="email">
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <div class="form-error">Email invalide ou requis.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Niveau</label>
+        <select class="form-control" formControlName="niveau">
+          <option value="L1">L1</option>
+          <option value="L2">L2</option>
+          <option value="L3">L3</option>
+          <option value="M1">M1</option>
+          <option value="M2">M2</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+/* ── Dropdown statut (dans la colonne Actions) ── */
+.statut-dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.statut-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1000;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  min-width: 170px;
+  overflow: hidden;
+  animation: dropdown-in 0.15s ease;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.statut-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  text-align: left;
+  transition: background 0.1s;
+
+  &:hover {
+    background: #f3f4f6;
+  }
+
+  &.active {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+}
+
+.statut-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Bouton statut (3ème action) ── */
+:host ::ng-deep .btn-icon.statut,
+.btn-icon.statut {
+  color: #6366f1;
+  border-color: #e0e7ff;
+  background: #eef2ff;
+
+  &:hover {
+    background: #6366f1;
+    color: #fff;
+    border-color: #6366f1;
+  }
+}

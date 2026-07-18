@@ -1,0 +1,48 @@
+<div class="page-header">
+  <h1 class="page-title">Encadreurs</h1>
+  <button class="btn btn-primary" routerLink="/encadreurs/nouveau">
+    + Nouvel Encadreur
+  </button>
+</div>
+
+<div class="table-container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Spécialité</th>
+        <th>Projets suivis</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (encadreur of encadreursAvecProjets(); track encadreur.id) {
+        <tr>
+          <td>{{ encadreur.nom }}</td>
+          <td>{{ encadreur.email }}</td>
+          <td><span class="badge badge-warning">{{ encadreur.specialite }}</span></td>
+          <td>
+            @if (encadreur.nombreProjets > 0) {
+              <span class="badge badge-info">{{ encadreur.nombreProjets }} projet(s)</span>
+            } @else {
+              <span class="badge badge-secondary">0 projet</span>
+            }
+          </td>
+          <td style="display: flex; gap: var(--space-1);">
+            <button class="btn-icon edit" title="Modifier" [routerLink]="['/encadreurs/editer', encadreur.id]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </button>
+            <button class="btn-icon delete" title="Supprimer" (click)="delete(encadreur.id)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" style="text-align: center; color: var(--text-muted);">Aucun encadreur trouvé.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

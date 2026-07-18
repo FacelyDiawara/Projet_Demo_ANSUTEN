@@ -1,0 +1,76 @@
+<div class="form-container">
+  <div class="page-header">
+    <h1 class="page-title">{{ isEditMode ? 'Modifier' : 'Ajouter' }} un Thème</h1>
+    <button class="btn btn-secondary" routerLink="/themes">Retour</button>
+  </div>
+
+  <div class="card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label">Titre du projet</label>
+        <input type="text" class="form-control" formControlName="titre">
+        @if (form.get('titre')?.invalid && form.get('titre')?.touched) {
+          <div class="form-error">Le titre est requis.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" rows="3" formControlName="description"></textarea>
+        @if (form.get('description')?.invalid && form.get('description')?.touched) {
+          <div class="form-error">La description est requise.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Domaine (Spécialité)</label>
+        <input type="text" class="form-control" formControlName="domaine">
+        @if (form.get('domaine')?.invalid && form.get('domaine')?.touched) {
+          <div class="form-error">Le domaine est requis.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Étudiant</label>
+        <select class="form-control" formControlName="etudiantId">
+          <option [ngValue]="null">-- Sélectionner un étudiant --</option>
+          @for (etudiant of etudiants$ | async; track etudiant.id) {
+            <option [ngValue]="etudiant.id">{{ etudiant.matricule }} - {{ etudiant.nom }} {{ etudiant.prenom }}</option>
+          }
+        </select>
+        @if (form.get('etudiantId')?.invalid && form.get('etudiantId')?.touched) {
+          <div class="form-error">Veuillez sélectionner un étudiant.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Encadreur</label>
+        <select class="form-control" formControlName="encadreurId">
+          <option [ngValue]="null">-- Sélectionner un encadreur --</option>
+          @for (encadreur of encadreurs$ | async; track encadreur.id) {
+            <option [ngValue]="encadreur.id">{{ encadreur.nom }} ({{ encadreur.specialite }})</option>
+          }
+        </select>
+        @if (form.get('encadreurId')?.invalid && form.get('encadreurId')?.touched) {
+          <div class="form-error">Veuillez sélectionner un encadreur.</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Statut</label>
+        <select class="form-control" formControlName="statut">
+          <option value="EN_ATTENTE">En attente</option>
+          <option value="VALIDE">Validé</option>
+          <option value="REJETE">Rejeté</option>
+          <option value="SOUTENU">Soutenu</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
